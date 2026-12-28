@@ -94,16 +94,30 @@ class KartuProduk extends StatelessWidget {
                                   ),
                         ),
                       ),
-                      Text(
-                        stokHabis ? 'Stok habis' : 'Stok: ${produk.stok}',
-                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                              color: stokHabis || stokMenipis
-                                  ? colorScheme.error
-                                  : colorScheme.onSurfaceVariant,
-                              fontWeight: stokHabis || stokMenipis
-                                  ? FontWeight.w700
-                                  : FontWeight.w500,
-                            ),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 2,
+                        ),
+                        decoration: BoxDecoration(
+                          color: stokHabis
+                              ? colorScheme.errorContainer
+                              : stokMenipis
+                                  ? colorScheme.errorContainer.withValues(alpha: 0.55)
+                                  : colorScheme.surfaceContainerHighest,
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                        child: Text(
+                          stokHabis ? 'Stok Habis' : 'Sisa stok: ${produk.stok}',
+                          style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                                color: stokHabis || stokMenipis
+                                    ? colorScheme.error
+                                    : colorScheme.onSurfaceVariant,
+                                fontWeight: stokHabis || stokMenipis
+                                    ? FontWeight.w700
+                                    : FontWeight.w500,
+                              ),
+                        ),
                       ),
                     ],
                   ),

@@ -141,7 +141,7 @@ class _DialogCheckoutState extends State<DialogCheckout> {
                   inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                   autofocus: true,
                   decoration: const InputDecoration(
-                    labelText: 'Uang Bayar',
+                    labelText: 'Uang Tunai Diterima',
                     prefixText: 'Rp ',
                     hintText: 'Masukkan nominal uang diterima',
                     border: OutlineInputBorder(),
@@ -216,7 +216,7 @@ class _DialogCheckoutState extends State<DialogCheckout> {
         FilledButton.icon(
           onPressed: _konfirmasiPembayaran,
           icon: const Icon(Icons.check_circle_outline),
-          label: const Text('Konfirmasi Bayar'),
+          label: const Text('Selesaikan Transaksi'),
         ),
       ],
     );
