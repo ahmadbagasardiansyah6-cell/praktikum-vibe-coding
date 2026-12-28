@@ -20,7 +20,7 @@ class KartuProduk extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    final bool stokHabis = produk.stok == 0;
+    final bool stokHabis = produk.stok <= 0;
     final bool stokMenipis = produk.stok > 0 && produk.stok <= 3;
     final bool mencapaiBatasStok = jumlahDiKeranjang >= produk.stok;
 
@@ -103,13 +103,19 @@ class KartuProduk extends StatelessWidget {
                           color: stokHabis
                               ? colorScheme.errorContainer
                               : stokMenipis
-                                  ? colorScheme.errorContainer.withValues(alpha: 0.55)
+                                  ? colorScheme.errorContainer
+                                      .withValues(alpha: 0.55)
                                   : colorScheme.surfaceContainerHighest,
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: Text(
-                          stokHabis ? 'Stok Habis' : 'Sisa stok: ${produk.stok}',
-                          style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                          stokHabis
+                              ? 'Stok Habis'
+                              : 'Sisa stok: ${produk.stok}',
+                          style: Theme.of(context)
+                              .textTheme
+                              .labelSmall
+                              ?.copyWith(
                                 color: stokHabis || stokMenipis
                                     ? colorScheme.error
                                     : colorScheme.onSurfaceVariant,

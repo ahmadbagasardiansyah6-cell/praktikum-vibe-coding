@@ -32,8 +32,9 @@ class _DialogCheckoutState extends State<DialogCheckout> {
 
   int? get _uangBayar => int.tryParse(_uangBayarController.text.trim());
 
-  int get _kembalian {
-    final bayar = _uangBayar ?? 0;
+  int? get _selisihPembayaran {
+    final bayar = _uangBayar;
+    if (bayar == null) return null;
     return bayar - widget.totalBelanja;
   }
 
@@ -62,7 +63,9 @@ class _DialogCheckoutState extends State<DialogCheckout> {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    final bool nominalCukup = _uangBayar != null && _uangBayar! >= widget.totalBelanja;
+    final int? selisihPembayaran = _selisihPembayaran;
+    final bool nominalCukup =
+        selisihPembayaran != null && selisihPembayaran >= 0;
 
     return AlertDialog(
       title: const Row(
@@ -86,7 +89,7 @@ class _DialogCheckoutState extends State<DialogCheckout> {
                   child: ListView.separated(
                     shrinkWrap: true,
                     itemCount: widget.items.length,
-                    separatorBuilder: (_, __) => const Divider(height: 12),
+                    separatorBuilder: (_, _) => const Divider(height: 12),
                     itemBuilder: (context, index) {
                       final item = widget.items[index];
                       return Row(
@@ -173,29 +176,35 @@ class _DialogCheckoutState extends State<DialogCheckout> {
                       ),
                   ],
                 ),
-                if (nominalCukup) ...[
+                if (selisihPembayaran != null) ...[
                   const SizedBox(height: 14),
                   Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: colorScheme.primaryContainer.withValues(alpha: 0.6),
+                      color: nominalCukup
+                          ? colorScheme.primaryContainer.withValues(alpha: 0.6)
+                          : colorScheme.errorContainer,
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          'Kembalian',
+                          nominalCukup ? 'Kembalian' : 'Kurang bayar',
                           style: TextStyle(
-                            color: colorScheme.onPrimaryContainer,
+                            color: nominalCukup
+                                ? colorScheme.onPrimaryContainer
+                                : colorScheme.onErrorContainer,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
                         Text(
-                          KasirService.formatRupiah(_kembalian),
+                          KasirService.formatRupiah(selisihPembayaran.abs()),
                           style:
                               Theme.of(context).textTheme.titleSmall?.copyWith(
-                                    color: colorScheme.onPrimaryContainer,
+                                    color: nominalCukup
+                                        ? colorScheme.onPrimaryContainer
+                                        : colorScheme.onErrorContainer,
                                     fontWeight: FontWeight.bold,
                                   ),
                         ),
@@ -219,6 +228,8 @@ class _DialogCheckoutState extends State<DialogCheckout> {
           label: const Text('Selesaikan Transaksi'),
         ),
       ],
+      actionsOverflowDirection: VerticalDirection.up,
+      actionsOverflowButtonSpacing: 4,
     );
   }
 }

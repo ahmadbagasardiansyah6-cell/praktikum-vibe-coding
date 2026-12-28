@@ -228,7 +228,7 @@ class _KasirScreenState extends State<KasirScreen> {
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 16),
               itemCount: _daftarKategori.length,
-              separatorBuilder: (_, __) => const SizedBox(width: 8),
+              separatorBuilder: (_, _) => const SizedBox(width: 8),
               itemBuilder: (context, index) {
                 final kategori = _daftarKategori[index];
                 final terpilih = kategori == _kategoriDipilih;
@@ -268,7 +268,7 @@ class _KasirScreenState extends State<KasirScreen> {
                 : ListView.separated(
                     padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
                     itemCount: daftarProduk.length,
-                    separatorBuilder: (_, __) => const SizedBox(height: 10),
+                    separatorBuilder: (_, _) => const SizedBox(height: 10),
                     itemBuilder: (context, index) {
                       final produk = daftarProduk[index];
                       final jumlah = _keranjang[produk.id]?.jumlah ?? 0;
